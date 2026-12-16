@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectare MyElectrica",
+        "description": "Introdu datele contului de pe myelectrica.ro.",
+        "data": {
+          "email": "E-mail",
+          "password": "Parolă"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reautentificare MyElectrica",
+        "description": "Parola pentru {email} nu mai este acceptată. Introdu parola nouă.",
+        "data": {
+          "password": "Parolă"
+        }
+      },
+      "reconfigure": {
+        "title": "Schimbă parola",
+        "description": "Introdu parola nouă pentru {email}.",
+        "data": {
+          "password": "Parolă"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-mail sau parolă greșită.",
+      "cannot_connect": "Nu mă pot conecta la MyElectrica. Încearcă mai târziu.",
+      "no_points": "Contul nu are niciun loc de consum.",
+      "unknown": "Eroare neașteptată."
+    },
+    "abort": {
+      "already_configured": "Contul este deja configurat.",
+      "reauth_successful": "Parola a fost actualizată.",
+      "reconfigure_successful": "Parola a fost actualizată."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opțiuni MyElectrica",
+        "data": {
+          "update_interval": "Interval de actualizare (ore)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "amount_due": {
+        "name": "Sold de plată"
+      },
+      "last_invoice": {
+        "name": "Ultima factură"
+      },
+      "due_date": {
+        "name": "Scadență"
+      },
+      "meter_index": {
+        "name": "Index contor"
+      },
+      "last_reading_date": {
+        "name": "Data ultimei citiri"
+      },
+      "self_reading_start": {
+        "name": "Început autocitire"
+      },
+      "self_reading_end": {
+        "name": "Sfârșit autocitire"
+      },
+      "annual_convention": {
+        "name": "Consum convenit anual"
+      },
+      "last_payment": {
+        "name": "Ultima plată"
+      }
+    },
+    "binary_sensor": {
+      "overdue": {
+        "name": "Facturi restante"
+      },
+      "self_reading_window": {
+        "name": "Perioadă autocitire"
+      }
+    },
+    "number": {
+      "index_to_submit": {
+        "name": "Index de trimis"
+      }
+    },
+    "button": {
+      "submit_index": {
+        "name": "Trimite index"
+      }
+    }
+  },
+  "exceptions": {
+    "no_index": {
+      "message": "Setează mai întâi valoarea în „Index de trimis”."
+    },
+    "window_closed": {
+      "message": "Perioada de autocitire nu este deschisă acum."
+    },
+    "index_too_low": {
+      "message": "Indexul este mai mic decât ultima citire ({last})."
+    },
+    "meter_unknown": {
+      "message": "Seria contorului nu este cunoscută; indexul nu poate fi trimis."
+    },
+    "submit_failed": {
+      "message": "MyElectrica a refuzat indexul: {error}"
+    }
+  }
+}

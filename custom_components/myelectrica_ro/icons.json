@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "sensor": {
+      "amount_due": {"default": "mdi:cash-clock"},
+      "last_invoice": {"default": "mdi:receipt-text"},
+      "due_date": {"default": "mdi:calendar-alert"},
+      "meter_index": {"default": "mdi:counter"},
+      "last_reading_date": {"default": "mdi:calendar-check"},
+      "self_reading_start": {"default": "mdi:calendar-start"},
+      "self_reading_end": {"default": "mdi:calendar-end"},
+      "annual_convention": {"default": "mdi:chart-bar"},
+      "last_payment": {"default": "mdi:cash-check"}
+    },
+    "binary_sensor": {
+      "self_reading_window": {"default": "mdi:calendar-remove", "state": {"on": "mdi:calendar-edit"}}
+    },
+    "number": {"index_to_submit": {"default": "mdi:counter"}},
+    "button": {"submit_index": {"default": "mdi:send"}}
+  }
+}

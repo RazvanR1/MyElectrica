@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to MyElectrica",
+        "description": "Enter your myelectrica.ro account details.",
+        "data": {
+          "email": "E-mail",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate MyElectrica",
+        "description": "The password for {email} is no longer accepted. Enter the new password.",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Change password",
+        "description": "Enter the new password for {email}.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid e-mail or password.",
+      "cannot_connect": "Cannot connect to MyElectrica. Try again later.",
+      "no_points": "The account has no consumption point.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "The password was updated.",
+      "reconfigure_successful": "The password was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MyElectrica options",
+        "data": {
+          "update_interval": "Update interval (hours)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "amount_due": {
+        "name": "Amount due"
+      },
+      "last_invoice": {
+        "name": "Last invoice"
+      },
+      "due_date": {
+        "name": "Due date"
+      },
+      "meter_index": {
+        "name": "Meter index"
+      },
+      "last_reading_date": {
+        "name": "Last reading date"
+      },
+      "self_reading_start": {
+        "name": "Self-reading start"
+      },
+      "self_reading_end": {
+        "name": "Self-reading end"
+      },
+      "annual_convention": {
+        "name": "Agreed annual consumption"
+      },
+      "last_payment": {
+        "name": "Last payment"
+      }
+    },
+    "binary_sensor": {
+      "overdue": {
+        "name": "Overdue invoices"
+      },
+      "self_reading_window": {
+        "name": "Self-reading window"
+      }
+    },
+    "number": {
+      "index_to_submit": {
+        "name": "Index to submit"
+      }
+    },
+    "button": {
+      "submit_index": {
+        "name": "Submit index"
+      }
+    }
+  },
+  "exceptions": {
+    "no_index": {
+      "message": "Set a value in \"Index to submit\" first."
+    },
+    "window_closed": {
+      "message": "The self-reading window is not open right now."
+    },
+    "index_too_low": {
+      "message": "The index is lower than the last reading ({last})."
+    },
+    "meter_unknown": {
+      "message": "The meter serial is unknown, so the index cannot be sent."
+    },
+    "submit_failed": {
+      "message": "MyElectrica rejected the index: {error}"
+    }
+  }
+}
