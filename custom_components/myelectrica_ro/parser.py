@@ -267,6 +267,21 @@ def extract_points(hierarchy: Any) -> list[ConsumptionPoint]:
     return points
 
 
+def describe_shape(node: Any, depth: int = 0) -> Any:
+    """The key/type skeleton of a payload, without any values.
+
+    Logged when no consumption point is found, so the structure can be
+    inspected without exposing personal data.
+    """
+    if depth > 6:
+        return "..."
+    if isinstance(node, dict):
+        return {str(k): describe_shape(v, depth + 1) for k, v in node.items()}
+    if isinstance(node, list):
+        return [describe_shape(node[0], depth + 1), f"x{len(node)}"] if node else []
+    return type(node).__name__
+
+
 # ── Per-endpoint parsers ───────────────────────────────────────────────────
 def parse_readings(payload: Any) -> list[Reading]:
     """Meter readings, oldest first."""

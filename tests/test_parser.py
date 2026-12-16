@@ -4,6 +4,7 @@ from datetime import date
 
 from custom_components.myelectrica_ro.parser import (
     build_index_payload,
+    describe_shape,
     extract_points,
     parse_invoices,
     parse_meter,
@@ -65,3 +66,9 @@ def test_meter() -> None:
 def test_index_payload() -> None:
     body = build_index_payload("1", "S", "001", 1300.0)
     assert body["to_Contor"][0]["to_Cadran"][0]["Index"] == "1300"
+
+
+def test_describe_shape_hides_values() -> None:
+    shape = describe_shape(hierarchy())
+    assert NLC not in str(shape)
+    assert shape["details"][1] == "x1"

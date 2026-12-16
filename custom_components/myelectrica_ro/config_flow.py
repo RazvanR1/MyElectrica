@@ -33,7 +33,7 @@ from .const import (
     MAX_UPDATE_INTERVAL,
     MIN_UPDATE_INTERVAL,
 )
-from .parser import extract_points
+from .parser import describe_shape, extract_points
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -48,7 +48,8 @@ async def _validate(hass: HomeAssistant, email: str, password: str) -> dict[str,
     api = MyElectricaApi(async_get_clientsession(hass), email, password)
     try:
         await api.async_login()
-        points = extract_points(await api.hierarchy())
+        hierarchy = await api.hierarchy()
+        points = extract_points(hierarchy)
     except MyElectricaAuthError:
         return {"base": "invalid_auth"}
     except MyElectricaConnectionError:
@@ -57,6 +58,10 @@ async def _validate(hass: HomeAssistant, email: str, password: str) -> dict[str,
         _LOGGER.exception("Unexpected error while validating MyElectrica login")
         return {"base": "unknown"}
     if not points:
+        _LOGGER.warning(
+            "No consumption point found. Account data structure (no values): %s",
+            describe_shape(hierarchy),
+        )
         return {"base": "no_points"}
     return {}
 
